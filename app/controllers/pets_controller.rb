@@ -65,6 +65,6 @@ class PetsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def pet_params
-      params.expect(pet: [ :name, :breed, :age, :description ])
+      params.expect(pet: [ :name, :breed, :age, :description, photos: [] ])
     end
 end
