@@ -25,6 +25,7 @@ class PetsController < ApplicationController
 
     respond_to do |format|
       if @pet.save
+        attach_new_photos
         format.html { redirect_to @pet, notice: "Pet was successfully created." }
         format.json { render :show, status: :created, location: @pet }
       else
@@ -38,6 +39,8 @@ class PetsController < ApplicationController
   def update
     respond_to do |format|
       if @pet.update(pet_params)
+        purge_removed_photos
+        attach_new_photos
         format.html { redirect_to @pet, notice: "Pet was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @pet }
       else
@@ -65,6 +68,20 @@ class PetsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def pet_params
-      params.expect(pet: [ :name, :breed, :age, :description, photos: [] ])
+      params.expect(pet: [ :name, :breed, :age, :description ])
+    end
+
+    def attach_new_photos
+      new_photos = params.dig(:pet, :photos)
+      return if new_photos.blank? || new_photos.all?(&:blank?)
+
+      @pet.photos.attach(new_photos)
+    end
+
+    def purge_removed_photos
+      ids = params.dig(:pet, :remove_photo_ids)
+      return if ids.blank?
+
+      @pet.photos.where(id: ids).each(&:purge)
     end
 end

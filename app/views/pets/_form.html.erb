@@ -31,8 +31,25 @@
     <%= form.textarea :description, rows: 4, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": pet.errors[:description].none?, "border-red-400 focus:outline-red-600": pet.errors[:description].any?}] %>
   </div>
 
+  <% if pet.photos.attached? %>
+    <div class="my-5">
+      <label class="block font-medium mb-2">Current photos</label>
+      <div class="flex flex-wrap gap-4">
+        <% pet.photos.each do |photo| %>
+          <div class="relative">
+            <%= image_tag photo, alt: "#{pet.name} photo", class: "w-32 h-32 object-cover rounded" %>
+            <label class="flex items-center gap-1 mt-1 text-sm text-red-600 cursor-pointer">
+              <%= check_box_tag "pet[remove_photo_ids][]", photo.id, false %>
+              Remove
+            </label>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
   <div class="my-5">
-    <%= form.label :photos %>
+    <%= form.label :photos, "Add photos" %>
     <%= form.file_field :photos, multiple: true, class: "block mt-2 text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border file:border-gray-300 file:text-sm file:font-medium file:bg-gray-50 file:text-gray-700 file:cursor-pointer hover:file:bg-gray-100" %>
   </div>
 
