@@ -57,6 +57,18 @@ pets = [
   }
 ]
 
-pets.each { |attrs| Pet.create!(attrs) }
+photo_dir = Rails.root.join("docs/sample_photos")
 
-puts "Seeded #{Pet.count} pets"
+pets.each do |attrs|
+  pet = Pet.create!(attrs)
+
+  Dir.glob(photo_dir.join("#{attrs[:name].downcase}_*.jpg")).sort.each do |path|
+    pet.photos.attach(
+      io: File.open(path),
+      filename: File.basename(path),
+      content_type: "image/jpeg"
+    )
+  end
+end
+
+puts "Seeded #{Pet.count} pets with photos"
