@@ -10,14 +10,14 @@
     <%= link_to "New pet", new_pet_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
   </div>
 
-  <div id="pets" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+  <div id="pets" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-6">
     <% if @pets.any? %>
       <% @pets.each do |pet| %>
         <%= link_to pet, class: "rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden bg-white block" do %>
           <% if pet.photos.attached? %>
-            <%= image_tag pet.photos.first, alt: "#{pet.name} photo", class: "w-full h-48 object-cover" %>
+            <%= image_tag pet.photos.first, alt: "#{pet.name} photo", class: "w-full aspect-[4/3] object-cover object-top" %>
           <% else %>
-            <div class="w-full h-48 bg-gray-100 flex items-center justify-center text-gray-400">No photo</div>
+            <div class="w-full aspect-[4/3] bg-gray-100 flex items-center justify-center text-gray-400">No photo</div>
           <% end %>
 
           <div class="p-4">
