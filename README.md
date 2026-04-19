@@ -1,24 +1,20 @@
-# README
+# Pet Adoptions Demo
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Companion Rails app for a blog post about using Stimulus to customize the file input to display all selected filenames.
 
-Things you may want to cover:
+Demonstrates using a Stimulus controller to display individual filenames when multiple files are selected via `<input type="file" multiple>`, since browsers only show a generic count (e.g. "2 files") by default.
 
-* Ruby version
+## Stack
 
-* System dependencies
+Rails 8.0.5, Ruby 3.4.2, SQLite, Tailwind CSS, Stimulus, Active Storage
 
-* Configuration
+## Setup
 
-* Database creation
+```bash
+bin/setup
+```
 
-* Database initialization
+## The Interesting Part
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+- **Stimulus controller:** `app/javascript/controllers/file_input_controller.js`
+- **Form wiring:** `app/views/pets/_form.html.erb` (the "Add photos" section)
