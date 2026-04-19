@@ -48,9 +48,12 @@
     </div>
   <% end %>
 
-  <div class="my-5">
+  <div class="my-5" data-controller="file-input">
     <%= form.label :photos, "Add photos" %>
-    <%= form.file_field :photos, multiple: true, class: "block mt-2 text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border file:border-gray-300 file:text-sm file:font-medium file:bg-gray-50 file:text-gray-700 file:cursor-pointer hover:file:bg-gray-100" %>
+    <%= form.file_field :photos, multiple: true,
+        data: { file_input_target: "input", action: "change->file-input#updateFileList" },
+        class: "block mt-2 text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border file:border-gray-300 file:text-sm file:font-medium file:bg-gray-50 file:text-gray-700 file:cursor-pointer hover:file:bg-gray-100" %>
+    <div data-file-input-target="list" class="flex flex-wrap gap-2 mt-2"></div>
   </div>
 
   <div class="inline">
